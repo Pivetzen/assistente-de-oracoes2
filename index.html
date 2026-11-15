@@ -160,6 +160,14 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
+        /* Exceção para botões compactos de interface (Cabeçalho e Popup) */
+        .btn-compact {
+            flex: none !important;
+            min-width: auto !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+        }
+
         /* Container do Banner de Anúncios Próprios */
         .ad-banner-slot {
             width: 100%;
@@ -224,9 +232,59 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col items-center">
 
 <header>
-    <h1>Canais de Oração</h1>
+    <div class="flex items-center justify-center gap-2.5 flex-wrap">
+        <h1 class="text-2xl sm:text-3xl font-bold">Canais de Oração</h1>
+        <button type="button" onclick="abrirModalSalvar()" class="btn-compact bg-[#003366] hover:bg-[#002244] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-[#d4af37] transition active:scale-95">
+            <i class="fa-solid fa-mobile-screen-button text-[#d4af37]"></i> Salve o app
+        </button>
+    </div>
     <p>Assista às celebrações do dia</p>
 </header>
+
+<!-- POPUP / MODAL DE INSTRUÇÕES PARA SALVAR NA TELA INICIAL -->
+<div id="modalSalvarApp" onclick="fecharModalSalvar(event)" class="fixed inset-0 bg-black/60 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-t-4 border-[#d4af37] relative animate-fade-in">
+        
+        <!-- Botão Fechar (X) -->
+        <button type="button" onclick="fecharModalSalvar()" aria-label="Fechar" class="btn-compact absolute top-3 right-3 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 w-7 h-7 rounded-full flex items-center justify-center p-0">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+
+        <div class="text-center mb-3">
+            <div class="w-10 h-10 bg-[#003366]/10 text-[#003366] rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fa-solid fa-download text-lg text-[#d4af37]"></i>
+            </div>
+            <h2 class="text-base font-bold text-[#003366]">Salve na Tela Inicial</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Acesse suas orações com apenas um toque:</p>
+        </div>
+
+        <div class="space-y-2.5 text-left text-xs text-slate-700">
+            <!-- Instrução Android -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <p class="font-bold text-[#003366] flex items-center gap-1.5 mb-1">
+                    <i class="fa-brands fa-android text-emerald-600 text-sm"></i> No Android (Chrome):
+                </p>
+                <p class="leading-relaxed text-slate-600">
+                    Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador e selecione <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>.
+                </p>
+            </div>
+
+            <!-- Instrução iPhone / iOS -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <p class="font-bold text-[#003366] flex items-center gap-1.5 mb-1">
+                    <i class="fa-brands fa-apple text-slate-800 text-sm"></i> No iPhone / iOS (Safari):
+                </p>
+                <p class="leading-relaxed text-slate-600">
+                    Toque no ícone de <strong>Compartilhar</strong> <i class="fa-solid fa-arrow-up-from-bracket text-[#003366]"></i> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.
+                </p>
+            </div>
+        </div>
+
+        <button type="button" onclick="fecharModalSalvar()" class="btn-compact w-full mt-4 bg-[#003366] hover:bg-[#002244] text-white font-semibold py-2.5 rounded-xl text-xs shadow-sm">
+            Entendi, voltar ao app
+        </button>
+    </div>
+</div>
 
 <div class="search-container">
     <input type="text" id="searchInput" class="search-input" placeholder="🔍 Pesquisar oração ou canal..." onkeyup="filtrarCards()">
@@ -294,6 +352,17 @@
 </footer>
 
 <script>
+    // Funções de controle do Popup "Salve o app"
+    function abrirModalSalvar() {
+        const modal = document.getElementById('modalSalvarApp');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function fecharModalSalvar() {
+        const modal = document.getElementById('modalSalvarApp');
+        if (modal) modal.classList.add('hidden');
+    }
+
     // URL da aba de Orações (DATA)
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRUImoAtZ4E2g_fLMqCTh4lxQyAOLaHidHq6yIITwLOHL2s1TROu866CksJmtWvrFLnGrWHbCzKMiY4/pub?gid=0&single=true&output=csv';
     
