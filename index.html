@@ -91,7 +91,7 @@
             flex-direction: column;
             gap: 20px;
             flex-grow: 1;
-            margin-bottom: 260px;
+            margin-bottom: 70px;
         }
 
         .card {
@@ -196,10 +196,10 @@
             display: block;
             transition: opacity 0.3s ease-in-out;
         }
-        
+
         .whatsapp-float {
             position: fixed;
-            bottom: 240px;
+            bottom: 64px;
             right: 20px;
             background-color: #25d366;
             color: white;
@@ -212,7 +212,7 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            z-index: 1000;
+            z-index: 998;
             transition: all 0.3s ease;
         }
 
@@ -226,6 +226,176 @@
             width: 22px;
             height: 22px;
             fill: white;
+        }
+
+        /* --- RODAPÉ COMPACTO FIXO --- */
+        .compact-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            border-top: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            padding-bottom: calc(8px + env(safe-area-inset-bottom, 6px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+            z-index: 999;
+        }
+
+        .footer-brand {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-open-donate {
+            flex: none !important;
+            min-width: auto !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .btn-open-donate:hover {
+            background-color: #fee2e2;
+            filter: none;
+            box-shadow: none;
+        }
+
+        /* --- ESTILOS INTERNOS DO MODAL DE DOAÇÃO --- */
+        .donation-subtitle {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .donation-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donation-input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-align: center;
+            outline: none;
+        }
+
+        .donation-input:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+        }
+
+        .btn-pix {
+            flex: none !important;
+            min-width: auto !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            background-color: #059669;
+            color: white;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-pix:hover {
+            background-color: #047857;
+            filter: none;
+            box-shadow: none;
+        }
+
+        .pix-success-msg {
+            font-size: 0.72rem;
+            color: #059669;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .infinitepay-divider {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+
+        .infinitepay-text {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .infinitepay-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-infinitepay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            background-color: #00D632;
+            color: #000000;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: transform 0.1s, background-color 0.15s;
+        }
+
+        .btn-infinitepay:hover { background-color: #00B82B; }
+        .btn-infinitepay:active { transform: scale(0.95); }
+
+        .btn-infinitepay .label-doar {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+            line-height: 1;
+        }
+
+        .btn-infinitepay .label-valor {
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-top: 2px;
         }
     </style>
 </head>
@@ -286,6 +456,61 @@
     </div>
 </div>
 
+<!-- MODAL DE APOIO / DOAÇÃO -->
+<div id="donateModal" onclick="fecharModalDoacao(event)" class="fixed inset-0 bg-black/60 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-t-4 border-[#d4af37] relative">
+        
+        <button type="button" onclick="fecharModalDoacaoDirect()" aria-label="Fechar" class="btn-compact absolute top-3 right-3 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 w-7 h-7 rounded-full flex items-center justify-center p-0">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+
+        <div class="text-center mb-3">
+            <div class="w-10 h-10 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fa-solid fa-heart text-lg"></i>
+            </div>
+            <h2 class="text-base font-bold text-[#003366]">Apoie o Assistente de Orações</h2>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <p class="donation-subtitle">Sua contribuição ajuda a manter o aplicativo gratuito e sempre atualizado.</p>
+
+            <!-- Opção 1: Pix Personalizado -->
+            <div class="donation-controls">
+                <input type="text" id="inputValorDoacao" value="Digite um valor..." inputmode="decimal" pattern="[0-9]*" oninput="mascaraMoeda(this)" class="donation-input">
+                <button type="button" onclick="gerarECopiarPixDoacao()" class="btn-pix">
+                    <i class="fa-regular fa-copy"></i> Copiar Pix
+                </button>
+            </div>
+            <p id="msgSucessoPix" class="pix-success-msg">
+                <i class="fa-solid fa-check-circle"></i> Código Pix Copia e Cola copiado! Abra seu banco para pagar.
+            </p>
+
+            <!-- Opção 2: InfinitePay -->
+            <div class="infinitepay-divider">
+                <p class="infinitepay-text">Ou escolha um valor rápido via Cartão / Pix (InfinitePay):</p>
+                <div class="infinitepay-grid">
+                    <a href="https://link.infinitepay.io/matheusmaia_32/VC1BLUEtSQ-sTlL5IePTQ-10,00" target="_blank" rel="noopener noreferrer" class="btn-infinitepay">
+                        <span class="label-doar">Doar</span>
+                        <span class="label-valor">R$ 10</span>
+                    </a>
+                    <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-xL8lVxgLO0-50,00" target="_blank" rel="noopener noreferrer" class="btn-infinitepay">
+                        <span class="label-doar">Doar</span>
+                        <span class="label-valor">R$ 50</span>
+                    </a>
+                    <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-7uZQXCY1fs-100,00" target="_blank" rel="noopener noreferrer" class="btn-infinitepay">
+                        <span class="label-doar">Doar</span>
+                        <span class="label-valor">R$ 100</span>
+                    </a>
+                    <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-FoXoBv2yil-200,00" target="_blank" rel="noopener noreferrer" class="btn-infinitepay">
+                        <span class="label-doar">Doar</span>
+                        <span class="label-valor">R$ 200</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="search-container">
     <input type="text" id="searchInput" class="search-input" placeholder="🔍 Pesquisar oração ou canal..." onkeyup="filtrarCards()">
 </div>
@@ -300,55 +525,12 @@
     Fale Conosco
 </a>
 
-<!-- RODAPÉ FIXO -->
-<footer class="fixed bottom-0 left-0 w-full bg-slate-100 border-t border-slate-300 py-2.5 text-center text-xs text-slate-600 z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
-    
-    <!-- SEÇÃO DE DOAÇÃO / APOIO -->
-    <div class="max-w-md mx-auto px-3 py-2 bg-white rounded-xl shadow-sm border border-slate-300 mb-1 mx-3 sm:mx-auto">
-        <p class="font-semibold text-slate-800 mb-1.5 flex items-center justify-center gap-1 text-xs">
-            <i class="fa-solid fa-heart text-red-500"></i> Gostou do app? Apoie o projeto!
-        </p>
-        
-        <!-- Opção 1: Pix Personalizado (Digitar Valor) -->
-        <div class="flex items-center gap-2 mb-2">
-            <div class="relative flex-grow">
-                <input type="text" id="inputValorDoacao" value="Digite um valor..." inputmode="decimal" pattern="[0-9]*" oninput="mascaraMoeda(this)" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
-            <button onclick="gerarECopiarPixDoacao()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-1.5 rounded-lg text-xs transition flex items-center justify-center gap-1 cursor-pointer shadow-sm shrink-0 whitespace-nowrap">
-                <i class="fa-regular fa-copy"></i> Copiar Pix
-            </button>
-        </div>
-        <p id="msgSucessoPix" class="text-[10px] text-emerald-600 font-semibold mb-2 hidden">
-            <i class="fa-solid fa-check-circle"></i> Código Pix Copia e Cola copiado! Abra seu banco para pagar.
-        </p>
-
-        <!-- Divisor sutil -->
-        <div class="border-t border-slate-200 my-1.5 pt-1.5">
-            <p class="text-[10px] text-slate-400 mb-1">Ou escolha um valor via Cartão / Pix (InfinitePay):</p>
-            
-            <!-- Opção 2: Grid de Botões InfinitePay abaixo -->
-            <div class="grid grid-cols-4 gap-1.5 w-full">
-                <a href="https://link.infinitepay.io/matheusmaia_32/VC1BLUEtSQ-sTlL5IePTQ-10,00" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-1 bg-[#00D632] hover:bg-[#00B82B] text-black font-semibold rounded-lg shadow-sm transition-transform active:scale-95 text-decoration-none">
-                    <span class="text-[9px] uppercase tracking-wider opacity-80 leading-none">Doar</span>
-                    <span class="text-xs font-extrabold mt-0.5">R$ 10</span>
-                </a>
-                <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-xL8lVxgLO0-50,00" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-1 bg-[#00D632] hover:bg-[#00B82B] text-black font-semibold rounded-lg shadow-sm transition-transform active:scale-95 text-decoration-none">
-                    <span class="text-[9px] uppercase tracking-wider opacity-80 leading-none">Doar</span>
-                    <span class="text-xs font-extrabold mt-0.5">R$ 50</span>
-                </a>
-                <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-7uZQXCY1fs-100,00" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-1 bg-[#00D632] hover:bg-[#00B82B] text-black font-semibold rounded-lg shadow-sm transition-transform active:scale-95 text-decoration-none">
-                    <span class="text-[9px] uppercase tracking-wider opacity-80 leading-none">Doar</span>
-                    <span class="text-xs font-extrabold mt-0.5">R$ 100</span>
-                </a>
-                <a href="https://link.infinitepay.io/matheusmaia_32/VC1DLUMtSQ-FoXoBv2yil-200,00" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-1 bg-[#00D632] hover:bg-[#00B82B] text-black font-semibold rounded-lg shadow-sm transition-transform active:scale-95 text-decoration-none">
-                    <span class="text-[9px] uppercase tracking-wider opacity-80 leading-none">Doar</span>
-                    <span class="text-xs font-extrabold mt-0.5">R$ 200</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <p class="text-[10px] text-slate-400 mt-1">Assistente de Orações © 2026 - Todos os direitos reservados</p>
+<!-- RODAPÉ COMPACTO FIXO -->
+<footer class="compact-footer">
+    <span class="footer-brand">Assistente de Orações © 2026</span>
+    <button type="button" class="btn-open-donate" onclick="abrirModalDoacao()">
+        <i class="fa-solid fa-heart"></i> Apoiar o app
+    </button>
 </footer>
 
 <script>
@@ -361,6 +543,23 @@
     function fecharModalSalvar() {
         const modal = document.getElementById('modalSalvarApp');
         if (modal) modal.classList.add('hidden');
+    }
+
+    // Funções de controle do Modal de Doação
+    function abrirModalDoacao() {
+        const modal = document.getElementById('donateModal');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function fecharModalDoacaoDirect() {
+        const modal = document.getElementById('donateModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function fecharModalDoacao(event) {
+        if (event.target && event.target.id === 'donateModal') {
+            fecharModalDoacaoDirect();
+        }
     }
 
     // URL da aba de Orações (DATA)
@@ -657,9 +856,9 @@
         navigator.clipboard.writeText(pixPayload).then(() => {
             const msg = document.getElementById('msgSucessoPix');
             if (msg) {
-                msg.classList.remove('hidden');
+                msg.style.display = 'block';
                 setTimeout(() => {
-                    msg.classList.add('hidden');
+                    msg.style.display = 'none';
                 }, 5000);
             }
         }).catch(err => {
