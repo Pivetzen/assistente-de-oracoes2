@@ -526,7 +526,6 @@
 </footer>
 
 <script>
-    // Funções de controle do Popup "Salve o app"
     function abrirModalSalvar() {
         const modal = document.getElementById('modalSalvarApp');
         if (modal) modal.classList.remove('hidden');
@@ -537,7 +536,6 @@
         if (modal) modal.classList.add('hidden');
     }
 
-    // Funções de controle do Modal de Doação
     function abrirModalDoacao() {
         const modal = document.getElementById('donateModal');
         if (modal) modal.classList.remove('hidden');
@@ -554,15 +552,12 @@
         }
     }
 
-    // URL da aba de Orações (DATA)
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRUImoAtZ4E2g_fLMqCTh4lxQyAOLaHidHq6yIITwLOHL2s1TROu866CksJmtWvrFLnGrWHbCzKMiY4/pub?gid=0&single=true&output=csv';
 
-    // ID da Planilha e GID da aba de Anúncios
     const SPREADSHEET_ID = '1v82xBIs62cUuD5zungK7HQN1Ms6Kry7Pi9tC9j4GBmk';
     const ANUNCIOS_GID = '285181431';
     const ADS_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${ANUNCIOS_GID}&t=${Date.now()}`;
 
-    // Webhook do Google Apps Script (CLICKS_LOG)
     const ADS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxPsUpIJel7DLChXhMWlM_DphNEAr9GWkw88g6AamhgrSoKjDU0Qgv01-5A8gmC6LLp5w/exec';
     const AD_ROTATION_MS = 5000;
 
@@ -587,7 +582,74 @@
 
     function isTruthyAtivo(val) {
         const v = String(val ?? '').trim().toLowerCase();
-        return !['falso', 'false', 'não', 'nao', '0', 'inativo', 'off'].includes(v);
+        return ['true', 'verdadeiro', 'ativo', 'sim', '1', 'on'].includes(v);
+    }
+
+    function parseDataBRouISO(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return null;
+        const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (br) {
+            return new Date(Number(br[3]), Number(br[2]) - 1, Number(br[1]), 23, 59, 59);
+        }
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function isNaoVencido(rawVencimento) {
+        const dt = parseDataBRouISO(rawVencimento);
+        if (!dt) return true; // se não houver data preenchida, não bloqueia pelo front
+        const hojeInicio = new Date();
+        hojeInicio.setHours(0, 0, 0, 0);
+        return dt >= hojeInicio;
+    }
+
+    function parseAnunciosCSV(csvText) {
+        const parsed = Papa.parse(csvText, { header: false, skipEmptyLines: true });
+        const rows = parsed.data || [];
+        if (!rows.length) return [];
+
+        // Encontra a linha real de cabeçalho (ex.: linha 4 após o bloco de alerta)
+        let headerRowIdx = rows.findIndex(r =>
+            r.some(cell => ['adid', 'imagembanner'].includes(String(cell || '').trim().toLowerCase()))
+        );
+        if (headerRowIdx === -1) headerRowIdx = 0;
+
+        const headers = rows[headerRowIdx].map(h => String(h || '').trim().toLowerCase());
+        const col = name => headers.indexOf(name);
+
+        const idxId = col('adid');
+        const idxImg = col('imagembanner');
+        const idxLink = col('linkdestino');
+        const idxAlt = col('alttext');
+        const idxAtivo = col('ativo');
+        const idxPrio = col('prioridade');
+        const idxVenc = col('datavencimento');
+
+        const lista = [];
+        for (let i = headerRowIdx + 1; i < rows.length; i++) {
+            const r = rows[i];
+            const img = idxImg >= 0 ? String(r[idxImg] || '').trim() : '';
+            if (!img) continue;
+
+            const ativoRaw = idxAtivo >= 0 ? r[idxAtivo] : 'true';
+            const vencRaw = idxVenc >= 0 ? r[idxVenc] : '';
+
+            if (!isTruthyAtivo(ativoRaw)) continue;
+            if (!isNaoVencido(vencRaw)) continue;
+
+            lista.push({
+                AdId: (idxId >= 0 ? String(r[idxId] || '') : '').trim() || `ad_${lista.length + 1}`,
+                ImagemBanner: img,
+                LinkDestino: (idxLink >= 0 ? String(r[idxLink] || '') : '').trim() || '#',
+                AltText: (idxAlt >= 0 ? String(r[idxAlt] || '') : '').trim() || 'Propaganda',
+                Prioridade: Number(idxPrio >= 0 ? r[idxPrio] : 999) || 999
+            });
+        }
+
+        return lista
+            .sort((a, b) => a.Prioridade - b.Prioridade)
+            .slice(0, 5);
     }
 
     function buildAbsoluteURL(rawPath) {
@@ -647,25 +709,7 @@
             const response = await fetch(ADS_URL, { cache: 'no-store' });
             if (!response.ok) return;
             const csvText = await response.text();
-
-            const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
-            const data = parsed.data || [];
-
-            todosAnuncios = data
-                .filter(row => {
-                    const img = row.ImagemBanner || row.imagembanner || row.IMAGEMBANNER || '';
-                    const ativo = row.Ativo ?? row.ativo ?? row.ATIVO ?? 'true';
-                    return img.trim() !== '' && isTruthyAtivo(ativo);
-                })
-                .map((row, idx) => ({
-                    AdId: (row.AdId || row.adid || `ad_${idx + 1}`).trim(),
-                    ImagemBanner: (row.ImagemBanner || row.imagembanner || '').trim(),
-                    LinkDestino: (row.LinkDestino || row.linkdestino || '#').trim(),
-                    AltText: (row.AltText || row.alttext || 'Propaganda').trim(),
-                    Prioridade: Number(row.Prioridade || row.prioridade || 999)
-                }))
-                .sort((a, b) => a.Prioridade - b.Prioridade)
-                .slice(0, 5);
+            todosAnuncios = parseAnunciosCSV(csvText);
         } catch (e) {
             console.error("Erro ao carregar anúncios da planilha:", e);
         }
@@ -698,7 +742,6 @@
         a.appendChild(img);
         div.appendChild(a);
 
-        // Sequência ordenada a partir de um início aleatório por carregamento/renderização
         let pointer = (baseStartOffset + slotIndex) % pool.length;
         let currentAd = pool[pointer];
 
@@ -763,10 +806,10 @@
             const tipo = (item.tipo || item.TIPO || '').trim().toLowerCase();
             let linkOuTermo = item.link_ou_termo || item.LINK_OU_TERMO || '';
 
-            linkOuTermo = linkOuTermo.replace(/^\[\vert{}\]$/g, '').trim();
+            linkOuTermo = linkOuTermo.replace(/^\[\||\]$/g, '').trim();
 
             const ativoVal = (item.ativo || item.ATIVO || '').trim().toLowerCase();
-            if (ativoVal === 'falso' || ativoVal === 'false' || ativoVal === 'não' || ativoVal === 'nao' || ativoVal === '0') {
+            if (['falso', 'false', 'não', 'nao', '0'].includes(ativoVal)) {
                 return;
             }
             if (!titulo) return;
@@ -784,7 +827,7 @@
                     const partes = par.split(':');
                     if (partes.length >= 2) {
                         const rotulo = partes[0].trim();
-                        let link = partes.slice(1).join(':').trim().replace(/^\[\vert{}\]$/g, '').trim();
+                        let link = partes.slice(1).join(':').trim().replace(/^\[\||\]$/g, '').trim();
                         if (rotulo && link) {
                             buttonsDivHTML += `<button class="btn-multipla" data-link="${link}">${rotulo}</button>`;
                         }
