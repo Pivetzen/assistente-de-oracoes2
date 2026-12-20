@@ -160,7 +160,6 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
-        /* Exceção para botões compactos de interface (Cabeçalho e Popup) */
         .btn-compact {
             flex: none !important;
             min-width: auto !important;
@@ -194,7 +193,7 @@
             max-height: 120px;
             object-fit: cover;
             display: block;
-            transition: opacity 0.3s ease-in-out;
+            transition: opacity 0.25s ease-in-out;
         }
 
         .whatsapp-float {
@@ -414,8 +413,6 @@
 <!-- POPUP / MODAL DE INSTRUÇÕES PARA SALVAR NA TELA INICIAL -->
 <div id="modalSalvarApp" onclick="fecharModalSalvar(event)" class="fixed inset-0 bg-black/60 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-t-4 border-[#d4af37] relative animate-fade-in">
-        
-        <!-- Botão Fechar (X) -->
         <button type="button" onclick="fecharModalSalvar()" aria-label="Fechar" class="btn-compact absolute top-3 right-3 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 w-7 h-7 rounded-full flex items-center justify-center p-0">
             <i class="fa-solid fa-xmark text-sm"></i>
         </button>
@@ -429,7 +426,6 @@
         </div>
 
         <div class="space-y-2.5 text-left text-xs text-slate-700">
-            <!-- Instrução Android -->
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <p class="font-bold text-[#003366] flex items-center gap-1.5 mb-1">
                     <i class="fa-brands fa-android text-emerald-600 text-sm"></i> No Android (Chrome):
@@ -439,7 +435,6 @@
                 </p>
             </div>
 
-            <!-- Instrução iPhone / iOS -->
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <p class="font-bold text-[#003366] flex items-center gap-1.5 mb-1">
                     <i class="fa-brands fa-apple text-slate-800 text-sm"></i> No iPhone / iOS (Safari):
@@ -459,7 +454,6 @@
 <!-- MODAL DE APOIO / DOAÇÃO -->
 <div id="donateModal" onclick="fecharModalDoacao(event)" class="fixed inset-0 bg-black/60 backdrop-blur-[1px] z-50 hidden flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-t-4 border-[#d4af37] relative">
-        
         <button type="button" onclick="fecharModalDoacaoDirect()" aria-label="Fechar" class="btn-compact absolute top-3 right-3 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 w-7 h-7 rounded-full flex items-center justify-center p-0">
             <i class="fa-solid fa-xmark text-sm"></i>
         </button>
@@ -474,7 +468,6 @@
         <div class="flex flex-col gap-3">
             <p class="donation-subtitle">Sua contribuição ajuda a manter o aplicativo gratuito e sempre atualizado.</p>
 
-            <!-- Opção 1: Pix Personalizado -->
             <div class="donation-controls">
                 <input type="text" id="inputValorDoacao" value="Digite um valor..." inputmode="decimal" pattern="[0-9]*" oninput="mascaraMoeda(this)" class="donation-input">
                 <button type="button" onclick="gerarECopiarPixDoacao()" class="btn-pix">
@@ -485,7 +478,6 @@
                 <i class="fa-solid fa-check-circle"></i> Código Pix Copia e Cola copiado! Abra seu banco para pagar.
             </p>
 
-            <!-- Opção 2: InfinitePay -->
             <div class="infinitepay-divider">
                 <p class="infinitepay-text">Ou escolha um valor rápido via Cartão / Pix (InfinitePay):</p>
                 <div class="infinitepay-grid">
@@ -520,7 +512,7 @@
 </div>
 
 <!-- Botão Flutuante Fale Conosco / WhatsApp -->
-<a href="https://wa.me/5585987804628?text=Olá!%20Gostaria%20de%20sugerir%20uma%20melhoria%20para%20o%20aplicativo%20Assistente%20de%20Orações:" class="whatsapp-float" target="_blank" title="Fale Conosco">
+<a href="https://wa.me/5585987804628?text=Olá!%20Gostaria%20de%20sugerir%20uma%20melhoria%20para%20o%20aplicativo%20Assistente%20de%20Orações:" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Fale Conosco">
     <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.45 1.28 4.9L2 22l5.25-1.38c1.41.77 3.03 1.2 4.79 1.2 5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.83 14.33c-.24.67-1.38 1.25-1.9 1.33-.5.08-1.14.12-3.03-.63-1.07-.43-1.76-1.12-2.48-2.12-.72-1-1.52-2.73-1.52-4.14 0-1.41.74-2.1 1.01-2.38.27-.28.59-.35.79-.35.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.11.94 2.27.08.16.13.35.02.56-.11.21-.16.34-.32.53-.16.19-.34.42-.49.56-.16.16-.33.33-.14.65.19.32.84 1.39 1.8 2.25 1.24 1.11 2.28 1.46 2.6 1.62.32.16.51.13.7-.09.19-.22.82-.95 1.04-1.28.22-.33.44-.27.74-.16.3.11 1.91.9 2.23 1.06.32.16.54.24.62.37.08.13.08.75-.16 1.42z"/></svg>
     Fale Conosco
 </a>
@@ -564,50 +556,115 @@
 
     // URL da aba de Orações (DATA)
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRUImoAtZ4E2g_fLMqCTh4lxQyAOLaHidHq6yIITwLOHL2s1TROu866CksJmtWvrFLnGrWHbCzKMiY4/pub?gid=0&single=true&output=csv';
-    
+
     // ID da Planilha e GID da aba de Anúncios
     const SPREADSHEET_ID = '1v82xBIs62cUuD5zungK7HQN1Ms6Kry7Pi9tC9j4GBmk';
-    const ANUNCIOS_GID = '285181431'; 
+    const ANUNCIOS_GID = '285181431';
     const ADS_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${ANUNCIOS_GID}&t=${Date.now()}`;
-    
+
+    // Webhook do Google Apps Script (CLICKS_LOG)
+    const ADS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxPsUpIJel7DLChXhMWlM_DphNEAr9GWkw88g6AamhgrSoKjDU0Qgv01-5A8gmC6LLp5w/exec';
+    const AD_ROTATION_MS = 5000;
+
     const CHAVE_PIX_RECEPTOR = "matheuzzu@hotmail.com";
     const NOME_RECEPTOR = "MATHEUS ARRUDA MAIA";
     const CIDADE_RECEPTOR = "FORTALEZA";
 
     let todosItens = [];
     let todosAnuncios = [];
-    let adPointers = [];
+    let adTimers = [];
+
+    function getSessionId() {
+        const key = 'ao_sid';
+        let sid = sessionStorage.getItem(key);
+        if (!sid) {
+            sid = 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+            sessionStorage.setItem(key, sid);
+        }
+        return sid;
+    }
+
+    function isTruthyAtivo(val) {
+        const v = String(val ?? '').trim().toLowerCase();
+        return !['falso', 'false', 'não', 'nao', '0', 'inativo', 'off'].includes(v);
+    }
 
     function buildAbsoluteURL(rawPath) {
         if (!rawPath) return '';
-        if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) {
-            return rawPath;
+        const trimmed = String(rawPath).trim().replace(/^["']+|["']+$/g, '');
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        const cleanPath = trimmed.replace(/^\/+/, '');
+        const baseDir = window.location.pathname.endsWith('/')
+            ? window.location.pathname
+            : window.location.pathname.replace(/[^/]*$/, '/');
+        return new URL(cleanPath, window.location.origin + baseDir).href;
+    }
+
+    function registrarCliqueAnuncio(ad, slotIndex, positionInCycle) {
+        const payload = {
+            event: 'ad_click',
+            ad_id: ad.AdId,
+            ad_name: ad.AltText,
+            slot_index: slotIndex,
+            ad_position: positionInCycle + 1,
+            destination_url: ad.LinkDestino,
+            session_id: getSessionId(),
+            page_path: window.location.pathname
+        };
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'ad_click',
+            ad_id: payload.ad_id,
+            ad_name: payload.ad_name,
+            slot_index: payload.slot_index,
+            ad_position: payload.ad_position,
+            destination_url: payload.destination_url,
+            eventCallback: () => {},
+            eventTimeout: 800
+        });
+
+        if (ADS_WEBHOOK_URL && ADS_WEBHOOK_URL.startsWith('https://')) {
+            const body = JSON.stringify(payload);
+            const sent = navigator.sendBeacon
+                ? navigator.sendBeacon(ADS_WEBHOOK_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }))
+                : false;
+            if (!sent) {
+                fetch(ADS_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body
+                }).catch(() => {});
+            }
         }
-        let cleanPath = rawPath.replace(/^["'\/]+|["'\s]+$/g, '');
-        let basePath = window.location.origin + window.location.pathname;
-        if (!basePath.endsWith('/')) {
-            basePath += '/';
-        }
-        return basePath + cleanPath;
     }
 
     async function carregarAnuncios() {
         try {
-            const response = await fetch(ADS_URL, { cache: "no-store" });
+            const response = await fetch(ADS_URL, { cache: 'no-store' });
             if (!response.ok) return;
             const csvText = await response.text();
-            
+
             const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
             const data = parsed.data || [];
 
-            todosAnuncios = data.filter(row => {
-                const img = row.ImagemBanner || row.imagembanner || row.IMAGEMBANNER || '';
-                return img.trim() !== '';
-            }).map(row => ({
-                ImagemBanner: (row.ImagemBanner || row.imagembanner || '').trim(),
-                LinkDestino: (row.LinkDestino || row.linkdestino || '#').trim(),
-                AltText: (row.AltText || row.alttext || 'Propaganda').trim()
-            }));
+            todosAnuncios = data
+                .filter(row => {
+                    const img = row.ImagemBanner || row.imagembanner || row.IMAGEMBANNER || '';
+                    const ativo = row.Ativo ?? row.ativo ?? row.ATIVO ?? 'true';
+                    return img.trim() !== '' && isTruthyAtivo(ativo);
+                })
+                .map((row, idx) => ({
+                    AdId: (row.AdId || row.adid || `ad_${idx + 1}`).trim(),
+                    ImagemBanner: (row.ImagemBanner || row.imagembanner || '').trim(),
+                    LinkDestino: (row.LinkDestino || row.linkdestino || '#').trim(),
+                    AltText: (row.AltText || row.alttext || 'Propaganda').trim(),
+                    Prioridade: Number(row.Prioridade || row.prioridade || 999)
+                }))
+                .sort((a, b) => a.Prioridade - b.Prioridade)
+                .slice(0, 5);
         } catch (e) {
             console.error("Erro ao carregar anúncios da planilha:", e);
         }
@@ -622,56 +679,69 @@
         const dataFormatada = `${dia}/${mes}/${ano}`;
         const termoBusca = `${termo} ${dataFormatada}`;
         const urlYoutube = `https://www.youtube.com/results?search_query=${encodeURIComponent(termoBusca)}`;
-        window.open(urlYoutube, '_blank');
+        window.open(urlYoutube, '_blank', 'noopener,noreferrer');
     }
 
     function criarSlotAnuncio(slotIndex) {
-        if (!todosAnuncios || todosAnuncios.length === 0) return null;
+        const pool = todosAnuncios;
+        if (!pool || pool.length === 0) return null;
 
         const div = document.createElement('div');
         div.className = 'ad-banner-slot';
 
         const a = document.createElement('a');
         a.target = '_blank';
-        a.rel = 'noopener';
+        a.rel = 'noopener noreferrer';
 
         const img = document.createElement('img');
         a.appendChild(img);
         div.appendChild(a);
 
-        let initialIndex = slotIndex % todosAnuncios.length;
-        adPointers[slotIndex] = initialIndex;
+        const startOffset = (slotIndex * 2) % pool.length;
+        let pointer = startOffset;
+        let currentAd = pool[pointer];
 
-        function updateSlot(index) {
-            const ad = todosAnuncios[index];
-            if (!ad) return;
-
+        function renderAd(ad) {
+            currentAd = ad;
             img.style.opacity = '0';
             setTimeout(() => {
                 a.href = ad.LinkDestino || '#';
                 a.title = ad.AltText || 'Propaganda';
+                img.onerror = () => { div.style.display = 'none'; };
+                img.onload = () => { div.style.display = 'flex'; };
                 img.src = buildAbsoluteURL(ad.ImagemBanner);
                 img.alt = ad.AltText || 'Propaganda';
                 img.style.opacity = '1';
-            }, 150);
+            }, 120);
         }
 
-        updateSlot(initialIndex);
+        a.addEventListener('click', () => {
+            if (!currentAd) return;
+            registrarCliqueAnuncio(currentAd, slotIndex, pointer);
+        });
 
-        if (todosAnuncios.length > 1) {
-            setInterval(() => {
-                adPointers[slotIndex] = (adPointers[slotIndex] + 1) % todosAnuncios.length;
-                updateSlot(adPointers[slotIndex]);
-            }, 6000);
+        renderAd(currentAd);
+
+        if (pool.length > 1) {
+            const timerId = setInterval(() => {
+                pointer = (pointer + 1) % pool.length;
+                renderAd(pool[pointer]);
+            }, AD_ROTATION_MS);
+            adTimers.push(timerId);
         }
 
         return div;
     }
 
+    function limparTimersAnuncios() {
+        adTimers.forEach(id => clearInterval(id));
+        adTimers = [];
+    }
+
     function renderizarCards(itens) {
+        limparTimersAnuncios();
         const container = document.getElementById('cards-container');
         container.innerHTML = '';
-        adPointers = [];
 
         if (!itens || itens.length === 0) {
             container.innerHTML = '<p style="text-align:center;">Nenhum card encontrado.</p>';
@@ -687,15 +757,13 @@
             const imagem = item.imagem || item.IMAGEM || '';
             const tipo = (item.tipo || item.TIPO || '').trim().toLowerCase();
             let linkOuTermo = item.link_ou_termo || item.LINK_OU_TERMO || '';
-            
+
             linkOuTermo = linkOuTermo.replace(/^\[\vert{}\]$/g, '').trim();
 
             const ativoVal = (item.ativo || item.ATIVO || '').trim().toLowerCase();
-
             if (ativoVal === 'falso' || ativoVal === 'false' || ativoVal === 'não' || ativoVal === 'nao' || ativoVal === '0') {
                 return;
             }
-
             if (!titulo) return;
 
             const card = document.createElement('div');
@@ -705,23 +773,19 @@
 
             if (tipo === 'unico') {
                 buttonsDivHTML = `<button class="btn-unico">Acessar Agora</button>`;
-            } 
-            else if (tipo === 'multipla') {
+            } else if (tipo === 'multipla') {
                 const pares = linkOuTermo.split(';');
-                
                 pares.forEach(par => {
                     const partes = par.split(':');
                     if (partes.length >= 2) {
                         const rotulo = partes[0].trim();
                         let link = partes.slice(1).join(':').trim().replace(/^\[\vert{}\]$/g, '').trim();
-                        
                         if (rotulo && link) {
                             buttonsDivHTML += `<button class="btn-multipla" data-link="${link}">${rotulo}</button>`;
                         }
                     }
                 });
-            } 
-            else {
+            } else {
                 buttonsDivHTML = `
                     <button class="btn-hoje">Hoje</button>
                     <button class="btn-ontem">Ontem</button>
@@ -739,16 +803,14 @@
             `;
 
             if (tipo === 'unico') {
-                card.querySelector('.btn-unico').onclick = () => window.open(linkOuTermo, '_blank');
-            } 
-            else if (tipo === 'multipla') {
+                card.querySelector('.btn-unico').onclick = () => window.open(linkOuTermo, '_blank', 'noopener,noreferrer');
+            } else if (tipo === 'multipla') {
                 const botoesMultiplos = card.querySelectorAll('.btn-multipla');
                 botoesMultiplos.forEach(btn => {
                     const urlDestino = btn.getAttribute('data-link');
-                    btn.onclick = () => window.open(urlDestino, '_blank');
+                    btn.onclick = () => window.open(urlDestino, '_blank', 'noopener,noreferrer');
                 });
-            } 
-            else {
+            } else {
                 card.querySelector('.btn-hoje').onclick = () => buscar(linkOuTermo, 'hoje');
                 card.querySelector('.btn-ontem').onclick = () => buscar(linkOuTermo, 'ontem');
             }
@@ -764,12 +826,12 @@
 
     function filtrarCards() {
         const termoPesquisa = document.getElementById('searchInput').value.toLowerCase().trim();
-        
+
         const itensFiltrados = todosItens.filter(item => {
             const titulo = (item.titulo || item.TITULO || '').toLowerCase();
             const tipo = (item.tipo || item.TIPO || '').toLowerCase();
             const linkOuTermo = (item.link_ou_termo || item.LINK_OU_TERMO || '').toLowerCase();
-            
+
             return titulo.includes(termoPesquisa) || tipo.includes(termoPesquisa) || linkOuTermo.includes(termoPesquisa);
         });
 
@@ -778,7 +840,7 @@
 
     async function carregarCards() {
         const container = document.getElementById('cards-container');
-        
+
         await carregarAnuncios();
 
         Papa.parse(CSV_URL, {
@@ -805,7 +867,7 @@
         const gui = formatField('00', 'br.gov.bcb.pix');
         const key = formatField('01', chave);
         const merchantAccount = formatField('26', `${gui}${key}`);
-        
+
         const categoryCode = formatField('52', '0000');
         const currency = formatField('53', '986');
         const amountStr = parseFloat(valor).toFixed(2);
@@ -816,7 +878,7 @@
         const additionalData = formatField('62', formatField('05', txid));
 
         let payload = `000201${merchantAccount}${categoryCode}${currency}${amount}${country}${name}${city}${additionalData}6304`;
-        
+
         function crc16(str) {
             let crc = 0xFFFF;
             for (let i = 0; i < str.length; i++) {
@@ -838,7 +900,7 @@
     function gerarECopiarPixDoacao() {
         const inputElement = document.getElementById('inputValorDoacao');
         let rawDigits = inputElement.value.replace(/\D/g, "");
-        
+
         if (!rawDigits || rawDigits === "00") {
             alert('Por favor, informe um valor de doação válido.');
             return;
@@ -861,25 +923,25 @@
                     msg.style.display = 'none';
                 }, 5000);
             }
-        }).catch(err => {
+        }).catch(() => {
             alert('Não foi possível copiar automaticamente. Tente novamente.');
         });
     }
 
     function mascaraMoeda(input) {
         let value = input.value.replace(/\D/g, "");
-        
+
         if (!value || value === "00") {
             input.value = "Digite um valor...";
             return;
         }
-        
+
         let numberValue = (parseInt(value, 10) / 100).toFixed(2);
-        
+
         let formatted = numberValue
             .replace(".", ",")
             .replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
-    
+
         input.value = "R$ " + formatted;
     }
 
