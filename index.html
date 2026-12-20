@@ -573,6 +573,7 @@
     let todosItens = [];
     let todosAnuncios = [];
     let adTimers = [];
+    let baseStartOffset = 0;
 
     function getSessionId() {
         const key = 'ao_sid';
@@ -697,8 +698,8 @@
         a.appendChild(img);
         div.appendChild(a);
 
-        const startOffset = (slotIndex * 2) % pool.length;
-        let pointer = startOffset;
+        // Sequência ordenada a partir de um início aleatório por carregamento/renderização
+        let pointer = (baseStartOffset + slotIndex) % pool.length;
         let currentAd = pool[pointer];
 
         function renderAd(ad) {
@@ -740,6 +741,10 @@
 
     function renderizarCards(itens) {
         limparTimersAnuncios();
+        baseStartOffset = todosAnuncios.length > 0
+            ? Math.floor(Math.random() * todosAnuncios.length)
+            : 0;
+
         const container = document.getElementById('cards-container');
         container.innerHTML = '';
 
